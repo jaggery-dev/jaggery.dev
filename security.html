@@ -62,6 +62,7 @@
 <ol>
   <li><strong>Update checks.</strong> Each machine asks GitHub for a new release every 30 minutes. <code>jag update --policy off</code> stops it.</li>
   <li><strong>Hosted models, only if you add one,</strong> and only to the providers and models you list, up to the spending cap you set. Every request is kept word for word: <code>jag outbound</code>.</li>
+  <li><strong>MCP servers, only if you add one</strong> with <code>jag mcp add</code>. A server outside the house sees what an agent sends its tools. <code>jag mcp remove</code> stops it.</li>
 </ol>
 <p>Nothing else. No telemetry, no account, no crash reports.</p>
 </section>
@@ -93,7 +94,7 @@
   <li><strong>Everything on your home network is trusted.</strong><span>Like a printer: anyone on it can use <code>ai.local</code>, your shared folders and any hosted allowance, up to its cap. There are no accounts. Put guests and smart devices on a separate network.</span></li>
   <li><strong>Another device can answer for <code>ai.local</code>.</strong><span>The names work over mDNS, which any device on the network can answer. Each machine listens for this and warns on the page and in <code>jag doctor</code>, but it can't stop it. Apps that hold secrets can use a machine's own name instead.</span></li>
   <li><strong>Text can steer an AI.</strong><span>A file in a shared folder, or a reply from a hosted model, can carry instructions written for an AI, and an agent reading it may follow them. Jaggery doesn't filter for this. That's why folders are read-only unless you say so, every change can be undone, and nothing an agent can reach changes who or what the house trusts.</span></li>
-  <li><strong>The page has no sign-in.</strong><span>It shows your machines and activity. It can't change anything.</span></li>
+  <li><strong>The page has no sign-in.</strong><span>It shows your machines and activity. The one thing it changes is the house chat: anyone at home can read, start and delete threads. Machines, models, folders and agents are changed only at a terminal.</span></li>
   <li><strong>Local names are plain HTTP.</strong><span>Traffic between Jaggery machines is encrypted; traffic from your phone to <code>jaggery.local</code> isn't.</span></li>
   <li><strong>Releases are signed with a key, not yet keyless.</strong><span>Each machine installs only builds signed with Jaggery's key. Signing tied to the public build log is planned for 1.0.</span></li>
 </ul>

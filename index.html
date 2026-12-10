@@ -53,7 +53,7 @@
 <main id="main">
 
 <div class="hero">
-  <a class="status" href="https://github.com/jaggery-dev/jaggery/releases/latest">Alpha · v0.7.0</a>
+  <a class="status" href="https://github.com/jaggery-dev/jaggery/releases/latest">Alpha · v0.8.0</a>
   <h1>Every computer in your home, working as one.</h1>
   <p class="lede">Jaggery is a small, open-source program you run on each computer in your house. They find each other, show up on one page, and share their AI models through one address. No account. Nothing to configure.</p>
   <div class="install" id="install">
@@ -114,7 +114,17 @@
     <div class="thing">
       <span class="addr">ai.local</span>
       <h3>One address for AI</h3>
-      <p>Point a chat app or editor at it once. Each request goes to the machine that has the model ready, or ran it fastest. Ollama, LM Studio and llama.cpp today.</p>
+      <p>Point a chat app or editor at it once. Each request goes to the machine that has the model ready, or ran it fastest. Ollama, LM Studio, llama.cpp and vLLM.</p>
+    </div>
+    <div class="thing">
+      <span class="addr">jaggery.local/#/chat</span>
+      <h3>A chat for the house</h3>
+      <p>Threads anyone at home can use, each with its own model. It can read your shared folders to answer, and says what it read.</p>
+    </div>
+    <div class="thing">
+      <span class="addr">agent/kitchen</span>
+      <h3>Ready-made agents</h3>
+      <p>Set one up once, in the format Claude Code uses, and every app in the house can pick it as a model. It uses only the folders and tools you gave it.</p>
     </div>
     <div class="thing">
       <span class="addr">ai.local/mcp</span>
@@ -130,6 +140,11 @@
       <span class="addr">jag activity</span>
       <h3>Nothing out of sight</h3>
       <p>Who used which model, on which machine. Every file an agent read or changed, with old versions kept for 30 days.</p>
+    </div>
+    <div class="thing">
+      <span class="addr">jag doctor</span>
+      <h3>Says what to fix</h3>
+      <p>Checks the machine and its network, and tells you the command that fixes whatever fails.</p>
     </div>
   </div>
 </section>
@@ -150,6 +165,7 @@
     <ol>
       <li><strong>Update checks.</strong> Each machine asks GitHub for a new release every 30 minutes. Every release is signed, and each machine checks the signature before it installs one. Machines update one at a time, and a build that misbehaves rolls itself back. <code>jag update --policy off</code> stops it.</li>
       <li><strong>Hosted models, only if you add one.</strong> You pick the providers and a spending cap. Every request is kept word for word, so you can read it: <code>jag outbound</code>.</li>
+      <li><strong>MCP servers, only if you add one.</strong> An agent can use a server outside the house, such as a weather service, once you add it with <code>jag mcp add</code>. The server sees what the agent sends it.</li>
     </ol>
     <p class="dim">Nothing else. One thing to know: Jaggery trusts your home network and everything on it, the way a printer does, so put guests and smart devices on a separate network. Web pages and the internet are refused.</p>
   </div>
@@ -208,11 +224,11 @@
     </details>
     <details>
       <summary>Do I need a GPU, or AI at all?</summary>
-      <p>No. Without an AI runtime you still get the page and the names. If a machine runs Ollama, LM Studio or llama.cpp, its models appear at <code>ai.local</code> for every device in the house. A GPU makes them faster, but small models run fine on a CPU.</p>
+      <p>No. Without an AI runtime you still get the page and the names. If a machine runs Ollama, LM Studio, llama.cpp or vLLM, its models appear at <code>ai.local</code> for every device in the house. A GPU makes them faster, but small models run fine on a CPU.</p>
     </details>
     <details>
       <summary>What does it send to the internet?</summary>
-      <p>Each machine asks GitHub for a new release every 30 minutes, and <code>jag update --policy off</code> stops it. Hosted models are used only if you add a provider. Nothing else: no telemetry, no account, no crash reports.</p>
+      <p>Each machine asks GitHub for a new release every 30 minutes, and <code>jag update --policy off</code> stops it. Hosted models and MCP servers are used only if you add them. Nothing else: no telemetry, no account, no crash reports.</p>
     </details>
     <details>
       <summary>Does it work with Tailscale?</summary>
